@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Funciona — ResidenteOn</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --beige: #FAF8F3;
+    --beige2: #F1EDE6;
+    --dark: #1E1F19;
+    --gold: #C8B267;
+    --gold-dark: #A8923F;
+    --text: #1E1F19;
+    --muted: #5a5a52;
+    --border: #e0d9ce;
+  }
+
+  body {
+    background: var(--beige);
+    color: var(--text);
+    font-family: 'Geist', 'Helvetica Neue', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--beige);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-text {
+    font-family: 'Geist', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: var(--dark);
+  }
+
+  .logo-text span {
+    color: var(--gold-dark);
+  }
+
+  .logo-bubble {
+    width: 32px;
+    height: 32px;
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .intro {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.65;
+  }
+
+  /* Service selector */
+  .selector-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 44px;
+  }
+
+  .sel-btn {
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    background: white;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1;
+  }
+
+  .sel-btn:hover {
+    border-color: var(--gold);
+    color: var(--dark);
+  }
+
+  .sel-btn.active {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: var(--beige);
+  }
+
+  /* Flow */
+  .flow { display: none; }
+  .flow.visible { display: block; }
+
+  .service-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--gold-dark);
+    background: #f5edd8;
+    border: 1px solid #e5d4a0;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 28px;
+  }
+
+  .steps { position: relative; }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+  }
+
+  .step:not(:last-child) {
+    padding-bottom: 28px;
+  }
+
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 32px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    margin-top: 2px;
+  }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .closer {
+    margin-top: 36px;
+    padding: 18px 20px;
+    background: var(--beige2);
+    border-left: 2px solid var(--gold);
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .closer strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  /* CTA */
+  .cta-block {
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .cta-block p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .cta-btn:hover { opacity: 0.88; }
+
+  .cta-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  footer {
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    color: #aaa9a0;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 480px) {
+    main { padding: 40px 20px 60px; }
+    h1 { font-size: 26px; }
+    .sel-btn { font-size: 12px; padding: 7px 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="logo-bubble" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="32" height="32" rx="8" fill="#1E1F19"/>
+    <path d="M6 10C6 8.9 6.9 8 8 8H24C25.1 8 26 8.9 26 10V19C26 20.1 25.1 21 24 21H11L6 26V10Z" fill="#C8B267"/>
+  </svg>
+  <div class="logo-text">RESIDENTE<span>ON</span></div>
+</header>
+
+<main>
+  <p class="eyebrow">Como funciona</p>
+  <h1>Simples, direto e estratégico — do início à entrega</h1>
+  <p class="intro">Escolha o serviço que você precisa e veja como trabalhamos juntos.</p>
+
+  <p class="selector-label">Qual serviço você precisa?</p>
+  <div class="selector">
+    <button class="sel-btn active" onclick="show('elaboracao', this)">Elaboração de currículo</button>
+    <button class="sel-btn" onclick="show('analise', this)">Análise e melhoria</button>
+    <button class="sel-btn" onclick="show('consultoria', this)">Consultoria individual</button>
+    <button class="sel-btn" onclick="show('lattes', this)">Currículo Lattes</button>
+    <button class="sel-btn" onclick="show('organizacao', this)">Organização de documentos</button>
+  </div>
+
+  <!-- 1.1 Elaboração -->
+  <div class="flow visible" id="flow-elaboracao">
+    <div class="service-tag">O serviço mais completo da ResidenteOn</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><p class="step-title">Primeiro contato</p><p class="step-desc">Fale com a gente pelo WhatsApp. Nos conte qual edital vai prestar e em que momento da graduação ou carreira você está. Esse contato é rápido e sem compromisso.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><p class="step-title">Envio dos documentos</p><p class="step-desc">Criamos uma pasta no Google Drive e você sobe todos os seus certificados — do jeito que estiverem. A organização é exatamente o que fazemos por você.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><p class="step-title">Leitura técnica do edital</p><p class="step-desc">Mapeamos cada critério de pontuação, peso e exigência de apresentação — identificando onde estão as oportunidades de ganho antes da inscrição.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><p class="step-title">Organização estratégica</p><p class="step-desc">Cada certificado é conferido, nomeado e colocado na pasta certa conforme exige a banca. Identificamos o que precisa de correção ou substituição.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><p class="step-title">Elaboração do currículo</p><p class="step-desc">Construímos o currículo no formato exato do edital (Lattes, Vitae ou PDF) — personalizado para maximizar sua pontuação com o que você já conquistou.</p></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><p class="step-title">Simulação de pontuação</p><p class="step-desc">Antes da entrega, simulamos sua pontuação estimada com base nos critérios do edital. Você recebe um relatório claro com o que pontuou e o que ainda dá tempo de incluir.</p></div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body"><p class="step-title">Entrega e suporte</p><p class="step-desc">Tudo pronto em até 10 dias úteis: currículo finalizado, documentos organizados e suporte por WhatsApp durante a submissão. Novos certificados podem ser incluídos antes da prova.</p></div></div>
+    </div>
+    <div class="closer"><strong>Da análise do edital à entrega do documento:</strong> você foca nos estudos. A estratégia curricular é com a ResidenteOn.</div>
+  </div>
+
+  <!-- 1.2 Análise -->
+  <div class="flow" id="flow-analise">
+    <div class="service-tag">Para quem já tem currículo e quer saber quanto ele pontua</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><p class="step-title">Primeiro contato</p><p class="step-desc">Fale com a gente pelo WhatsApp. Nos envie o currículo que você já tem e informe qual edital vai prestar.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><p class="step-title">Revisão técnica item a item</p><p class="step-desc">Aplicamos o Método Radar Curricular® para comparar cada item do seu currículo com os critérios exatos do edital — identificando o que está correto, o que precisa de ajuste e o que pode ser acrescentado.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><p class="step-title">Simulação antes e depois</p><p class="step-desc">Mostramos sua pontuação atual e a pontuação possível após os ajustes — para você entender exatamente o impacto das melhorias.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><p class="step-title">Relatório e entrega</p><p class="step-desc">Você recebe um relatório com todas as correções sugeridas, orientação sobre atividades que ainda podem ser obtidas e suporte por WhatsApp para dúvidas.</p></div></div>
+    </div>
+    <div class="closer"><strong>Currículo pronto não significa currículo seguro.</strong> A análise técnica é o que garante que você está entregando o máximo do que construiu.</div>
+  </div>
+
+  <!-- 1.3 Consultoria -->
+  <div class="flow" id="flow-consultoria">
+    <div class="service-tag">Para quem quer uma visão completa e um plano claro de ação</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><p class="step-title">Primeiro contato</p><p class="step-desc">Fale com a gente pelo WhatsApp. Nos conte seu semestre, os editais de interesse e o que você já tem no currículo.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><p class="step-title">Sessão de consultoria individual</p><p class="step-desc">Em uma sessão com nossa equipe, analisamos seu currículo atual, identificamos as lacunas de maior impacto e priorizamos as atividades com melhor custo-benefício em pontuação.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><p class="step-title">Plano de ação</p><p class="step-desc">Você sai com um plano concreto para os próximos meses — o que buscar, em que ordem e o que vai mudar no seu desempenho curricular.</p></div></div>
+    </div>
+    <div class="closer"><strong>Para quem quer parar de adivinhar</strong> e saber exatamente o que fazer antes da prova.</div>
+  </div>
+
+  <!-- 1.4 Lattes -->
+  <div class="flow" id="flow-lattes">
+    <div class="service-tag">Para editais que exigem a plataforma Lattes</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><p class="step-title">Primeiro contato</p><p class="step-desc">Fale com a gente pelo WhatsApp. Informe se precisa elaborar o Lattes do zero ou atualizar um já existente, e o edital de interesse.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><p class="step-title">Envio dos documentos</p><p class="step-desc">Nos envie os certificados, produções científicas, participações em eventos e demais itens acadêmicos que você quer incluir.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><p class="step-title">Elaboração ou atualização completa</p><p class="step-desc">Inserimos e formatamos corretamente cada item na plataforma Lattes — com revisão de produções científicas, orientações e eventos, e atenção aos itens obrigatórios do edital.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><p class="step-title">Entrega</p><p class="step-desc">Currículo Lattes atualizado, revisado e pronto para submissão ou exigências acadêmicas.</p></div></div>
+    </div>
+    <div class="closer"><strong>Experiência desde 2007</strong> com currículos Lattes para editais de residência e exigências do MEC.</div>
+  </div>
+
+  <!-- 1.5 Organização -->
+  <div class="flow" id="flow-organizacao">
+    <div class="service-tag">Cada certificado no lugar certo — pronto para acessar</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><p class="step-title">Primeiro contato</p><p class="step-desc">Fale com a gente pelo WhatsApp. Criamos uma pasta no Google Drive e você nos envia todos os seus certificados — do jeito que estiverem.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><p class="step-title">Renomeação e categorização</p><p class="step-desc">Cada arquivo é renomeado de forma fiel ao próprio documento (instituição, tipo de atividade, carga horária, data) e organizado em subpastas por categoria.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><p class="step-title">Entrega no Google Drive</p><p class="step-desc">Você recebe uma pasta compartilhada, acessível de qualquer dispositivo — limpa, bem estruturada e pronta para qualquer processo seletivo.</p></div></div>
+    </div>
+    <div class="closer"><strong>Você nos envia tudo do jeito que está.</strong> A organização é por nossa conta.</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <p>Pronto para começar? Fale com a gente agora.</p>
+    <a class="cta-btn" href="https://wa.me/5516994255460" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+</main>
+
+<footer>
+  © 2025 ResidenteOn — Todos os direitos reservados
+</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.flow').forEach(f => f.classList.remove('visible'));
+  document.querySelectorAll('.sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('flow-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
